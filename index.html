@@ -4,58 +4,38 @@
     <!-- ======================================== -->
     <!-- CONFIGURACIÓN BÁSICA DEL DOCUMENTO       -->
     <!-- ======================================== -->
-
-    <!-- Define la codificación de caracteres -->
     <meta charset="UTF-8" />
-
-    <!-- Permite que la web se adapte correctamente a móviles -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- ======================================== -->
     <!-- SEO BÁSICO                               -->
     <!-- ======================================== -->
+    <title>Jhoan Hernández | Desarrollador web freelance</title>
 
-    <!-- Título principal de la página -->
-    <title>Jhoan Hernández | Desarrollo de páginas web</title>
-
-    <!-- Descripción para buscadores -->
     <meta
       name="description"
-      content="Jhoan Hernández desarrolla páginas web modernas y profesionales para negocios, emprendedores y marcas personales que quieren mejorar su presencia en internet."
+      content="Jhoan Hernández, desarrollador web freelance. Creo páginas web modernas, claras y profesionales para negocios, emprendedores y marcas personales."
     />
 
-    <!-- Palabras clave relacionadas con el servicio -->
     <meta
       name="keywords"
-      content="desarrollo web, diseño web, páginas web, landing page, páginas para negocios, marca personal, desarrollo web Colombia, Jhoan Hernández"
+      content="Jhoan Hernández, desarrollador web freelance, desarrollo web, diseño web, páginas web, landing page, páginas para negocios, portafolios personales, desarrollo web Colombia"
     />
 
-    <!-- Autor -->
     <meta name="author" content="Jhoan Hernández" />
-
-    <!-- Indica a buscadores que pueden indexar la página -->
     <meta name="robots" content="index, follow" />
-
-    <!-- Color del navegador en móviles -->
     <meta name="theme-color" content="#0b0f19" />
 
-    <!-- URL canónica: reemplazar cuando tengas dominio real -->
-    <link rel="canonical" href="https://www.tudominio.com/" />
+    <!-- URL canónica -->
+    <link
+      rel="canonical"
+      href="https://jhoandeveloper.netlify.app/"
+    />
 
     <!-- ======================================== -->
-    <!-- FAVICON E ICONOS DEL SITIO               -->
+    <!-- FAVICON E ICONOS                         -->
     <!-- ======================================== -->
-
-    <!-- Favicon principal que ya comprobaste que funciona -->
-    <link rel="icon" type="image/png" href="favicon-32x32.png" />
-
-    <!-- Compatibilidad adicional -->
-    <link rel="shortcut icon" href="favicon-32x32.png" type="image/png" />
-
-    <!-- Favicon ICO de respaldo -->
     <link rel="icon" href="img/favicon/favicon.ico" />
-
-    <!-- Favicons adicionales -->
     <link
       rel="icon"
       type="image/png"
@@ -68,64 +48,62 @@
       sizes="16x16"
       href="img/favicon/favicon-16x16.png"
     />
-
-    <!-- Icono para Apple -->
     <link
       rel="apple-touch-icon"
       sizes="180x180"
       href="img/favicon/apple-touch-icon.png"
     />
-
-    <!-- Manifest del sitio -->
     <link rel="manifest" href="img/favicon/site.webmanifest" />
 
     <!-- ======================================== -->
-    <!-- OPEN GRAPH (COMPARTIR EN REDES)          -->
+    <!-- OPEN GRAPH (FACEBOOK, WHATSAPP, ETC.)   -->
     <!-- ======================================== -->
-
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Jhoan Hernández | Desarrollo de páginas web"
+      content="Jhoan Hernández | Desarrollador web freelance"
     />
     <meta
       property="og:description"
-      content="Desarrollo páginas web modernas y profesionales para negocios, emprendedores y marcas personales."
+      content="Páginas web modernas, claras y profesionales para negocios, emprendedores y marcas personales."
     />
     <meta
-      property="og:image"
-      content="https://www.tudominio.com/img/preview.jpg"
+      property="og:url"
+      content="https://jhoandeveloper.netlify.app/"
     />
-    <meta property="og:url" content="https://www.tudominio.com/" />
     <meta property="og:site_name" content="Jhoan Hernández" />
+    <meta
+      property="og:image"
+      content="https://jhoandeveloper.netlify.app/img/preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Sitio web profesional de Jhoan Hernández, desarrollador web freelance"
+    />
 
     <!-- ======================================== -->
     <!-- TWITTER CARDS                            -->
     <!-- ======================================== -->
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Jhoan Hernández | Desarrollo de páginas web"
+      content="Jhoan Hernández | Desarrollador web freelance"
     />
     <meta
       name="twitter:description"
-      content="Páginas web modernas y profesionales para negocios, emprendedores y marcas personales."
+      content="Desarrollo páginas web modernas y profesionales para negocios y marcas personales."
     />
     <meta
       name="twitter:image"
-      content="https://www.tudominio.com/img/preview.jpg"
+      content="https://jhoandeveloper.netlify.app/img/preview.jpg"
     />
 
     <!-- ======================================== -->
     <!-- TIPOGRAFÍA                               -->
     <!-- ======================================== -->
-
-    <!-- Optimiza la conexión con Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Fuente principal -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -134,10 +112,27 @@
     <!-- ======================================== -->
     <!-- HOJA DE ESTILOS                          -->
     <!-- ======================================== -->
-
     <link rel="stylesheet" href="css/style.css" />
-  </head>
 
+    <!-- ======================================== -->
+    <!-- DATOS ESTRUCTURADOS (SEO EXTRA)          -->
+    <!-- ======================================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jhoan Hernández",
+        "url": "https://jhoandeveloper.netlify.app/",
+        "jobTitle": "Desarrollador web freelance",
+        "description": "Desarrollador web freelance especializado en páginas web modernas, claras y profesionales para negocios, emprendedores y marcas personales.",
+        "sameAs": [],
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Marca personal"
+        }
+      }
+    </script>
+  </head>
   <body>
     <!-- ======================================== -->
     <!-- ENCABEZADO PRINCIPAL DEL SITIO           -->
@@ -567,18 +562,7 @@
           </ul>
         </div>
 
-        <!-- Datos de contacto -->
-        <div class="bloque-pie">
-          <h3 class="titulo-pie">Contacto</h3>
-          <ul class="lista-pie">
-            <li class="elemento-lista-pie">
-              Correo: jhoanguillermohernandezbeltran@gmail.com
-            </li>
-            <li class="elemento-lista-pie">WhatsApp: +57 3144541810</li>
-            <li class="elemento-lista-pie">Ubicación: Colombia</li>
-          </ul>
-        </div>
-      </div>
+        
 
       <!-- Franja inferior -->
       <div class="franja-inferior">
