@@ -1,0 +1,883 @@
+/* =========================================================
+   RESET BÁSICO Y CONFIGURACIÓN GLOBAL
+   ========================================================= */
+
+/* Quitamos espacios por defecto y mejoramos el modelo de caja */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Suaviza el desplazamiento al hacer clic en enlaces internos */
+html {
+  scroll-behavior: smooth;
+  font-size: 62.5%;
+}
+
+/* Variables globales del proyecto */
+:root {
+  /* Colores principales */
+  --color-fondo: #0b0f19;
+  --color-fondo-secundario: #111827;
+  --color-superficie: #0f172a;
+  --color-borde: #1f2937;
+  --color-borde-suave: #334155;
+
+  /* Colores de texto */
+  --color-texto-principal: #f8fafc;
+  --color-texto-secundario: #cbd5e1;
+  --color-texto-apagado: #94a3b8;
+
+  /* Colores de acento */
+  --color-primario: #2563eb;
+  --color-primario-hover: #1d4ed8;
+  --color-secundario: #0f172a;
+  --color-secundario-hover: #1e293b;
+  --color-etiqueta: #22c55e;
+  --color-dorado: #d4af37;
+
+  /* Sombras */
+  --sombra-principal: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --sombra-suave: 0 6px 20px rgba(0, 0, 0, 0.18);
+
+  /* Bordes */
+  --radio-pequeno: 1rem;
+  --radio-mediano: 1.6rem;
+  --radio-grande: 2rem;
+
+  /* Medidas */
+  --ancho-contenedor: 120rem;
+  --alto-header: 8rem;
+
+  /* Tipografía */
+  --fuente-principal: "Inter", sans-serif;
+
+  /* Transiciones */
+  --transicion-base: all 0.3s ease;
+}
+
+/* Estilos base del body */
+body {
+  font-family: var(--fuente-principal);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-principal);
+}
+
+/* Imágenes responsivas */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Quita estilos raros en enlaces */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Listas sin viñetas por defecto */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Botones heredan fuente */
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* Para evitar desbordes de texto */
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+/* =========================================================
+   UTILIDADES GENERALES
+   ========================================================= */
+
+/* Contenedor principal reutilizable */
+.contenedor {
+  width: min(90%, var(--ancho-contenedor));
+  margin: 0 auto;
+}
+
+/* Clase general para secciones */
+.seccion-general {
+  padding: 10rem 0;
+}
+
+/* Encabezado reutilizable de sección */
+.encabezado-seccion {
+  max-width: 72rem;
+  margin-bottom: 5rem;
+}
+
+/* Etiqueta pequeña superior */
+.etiqueta-seccion {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-etiqueta);
+}
+
+/* Títulos de sección */
+.titulo-seccion {
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  line-height: 1.15;
+  font-weight: 800;
+  margin-bottom: 1.8rem;
+  color: var(--color-texto-principal);
+}
+
+/* Texto descriptivo bajo títulos */
+.descripcion-seccion {
+  font-size: 1.8rem;
+  line-height: 1.8;
+  color: var(--color-texto-secundario);
+  max-width: 68rem;
+}
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 5.2rem;
+  padding: 1.4rem 2.4rem;
+  border: 1px solid transparent;
+  border-radius: 1.4rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transicion-base);
+}
+
+/* Botón principal */
+.boton-primario {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  box-shadow: var(--sombra-suave);
+}
+
+.boton-primario:hover {
+  background-color: var(--color-primario-hover);
+  transform: translateY(-2px);
+}
+
+/* Botón secundario */
+.boton-secundario {
+  background-color: transparent;
+  color: var(--color-texto-principal);
+  border-color: var(--color-borde-suave);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-secundario-hover);
+  border-color: var(--color-primario);
+  transform: translateY(-2px);
+}
+
+/* Botón del encabezado */
+.boton-encabezado {
+  background-color: var(--color-texto-principal);
+  color: var(--color-fondo);
+  font-weight: 700;
+}
+
+.boton-encabezado:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+/* Botón específico de WhatsApp */
+.boton-whatsapp {
+  background-color: #25d366;
+  color: #ffffff;
+  border: none;
+}
+
+.boton-whatsapp:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   ENCABEZADO / HEADER
+   ========================================================= */
+
+.encabezado-principal {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: var(--alto-header);
+  display: flex;
+  align-items: center;
+  background-color: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Layout interno del header */
+.contenedor-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Nombre de marca personal */
+.enlace-marca {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nombre-marca {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-texto-principal);
+}
+
+/* Navegación */
+.navegacion-principal {
+  margin-left: auto;
+}
+
+.lista-navegacion {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+/* Compatibilidad si dejaste los enlaces directos sin lista */
+.navegacion-principal .enlace-navegacion {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+  transition: var(--transicion-base);
+}
+
+.navegacion-principal .enlace-navegacion:hover {
+  color: var(--color-texto-principal);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero-principal {
+  position: relative;
+  padding: 10rem 0 8rem;
+  overflow: hidden;
+}
+
+/* Fondo visual decorativo sutil */
+.hero-principal::before {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  right: -10rem;
+  width: 35rem;
+  height: 35rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-principal::after {
+  content: "";
+  position: absolute;
+  bottom: -12rem;
+  left: -8rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.12), transparent 70%);
+  pointer-events: none;
+}
+
+/* Layout de dos columnas */
+.contenedor-hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 5rem;
+}
+
+/* Contenido de texto del hero */
+.contenido-hero {
+  max-width: 72rem;
+}
+
+/* Título principal del hero */
+.titulo-principal {
+  font-size: clamp(3.8rem, 6vw, 6.6rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 2.4rem;
+  color: var(--color-texto-principal);
+}
+
+/* Descripción principal */
+.descripcion-principal {
+  max-width: 64rem;
+  font-size: 1.9rem;
+  line-height: 1.8;
+  color: var(--color-texto-secundario);
+  margin-bottom: 3.2rem;
+}
+
+/* Grupo de botones */
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-bottom: 3rem;
+}
+
+/* Lista de destacados */
+.lista-destacados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+/* Chips o etiquetas de beneficios */
+.elemento-destacado {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Contenedor de imagen */
+.contenedor-imagen-hero {
+  display: flex;
+  justify-content: center;
+}
+
+/* Imagen personal */
+.imagen-hero {
+  width: min(100%, 42rem);
+  border-radius: 2.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--color-fondo-secundario);
+  box-shadow: var(--sombra-principal);
+  object-fit: cover;
+}
+
+/* =========================================================
+   TARJETAS GENERALES
+   ========================================================= */
+
+.rejilla-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+}
+
+/* Tarjetas compartidas */
+.tarjeta-servicio,
+.tarjeta-solucion,
+.tarjeta-paso,
+.tarjeta-sobre-mi {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 24, 39, 0.95),
+    rgba(15, 23, 42, 0.95)
+  );
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-grande);
+  padding: 3rem;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicion-base);
+}
+
+.tarjeta-servicio:hover,
+.tarjeta-solucion:hover,
+.tarjeta-paso:hover,
+.tarjeta-sobre-mi:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-borde-suave);
+}
+
+/* Títulos internos */
+.titulo-tarjeta {
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  color: var(--color-texto-principal);
+}
+
+/* Textos internos */
+.texto-tarjeta {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  color: var(--color-texto-secundario);
+}
+
+/* =========================================================
+   SECCIÓN SERVICIOS
+   ========================================================= */
+
+.seccion-servicios {
+  background-color: transparent;
+}
+
+/* =========================================================
+   SECCIÓN SOLUCIONES
+   ========================================================= */
+
+.seccion-soluciones {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+/* =========================================================
+   SECCIÓN PROCESO
+   ========================================================= */
+
+.rejilla-pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4rem;
+}
+
+/* =========================================================
+   SECCIÓN SOBRE MÍ
+   ========================================================= */
+
+.contenedor-sobre-mi {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contenido-sobre-mi {
+  max-width: 70rem;
+}
+
+.texto-sobre-mi {
+  font-size: 1.8rem;
+  line-height: 1.9;
+  color: var(--color-texto-secundario);
+  margin-bottom: 2rem;
+}
+
+/* Lista de la tarjeta lateral */
+.lista-informativa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.elemento-lista {
+  position: relative;
+  padding-left: 2.4rem;
+  font-size: 1.6rem;
+  line-height: 1.7;
+  color: var(--color-texto-secundario);
+}
+
+/* Punto decorativo */
+.elemento-lista::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background-color: var(--color-etiqueta);
+}
+
+/* =========================================================
+   SECCIÓN CONTACTO
+   ========================================================= */
+
+.seccion-contacto {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+.contenedor-contacto {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Bloque izquierdo de contacto */
+.informacion-contacto {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 24, 39, 0.98),
+    rgba(15, 23, 42, 0.98)
+  );
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-grande);
+  padding: 3.2rem;
+  box-shadow: var(--sombra-suave);
+}
+
+.dato-contacto {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  color: var(--color-texto-secundario);
+  margin-bottom: 1.6rem;
+}
+
+/* Formulario */
+.formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 24, 39, 0.98),
+    rgba(15, 23, 42, 0.98)
+  );
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-grande);
+  padding: 3.2rem;
+  box-shadow: var(--sombra-suave);
+}
+
+/* Campo individual */
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Label */
+.etiqueta-campo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-texto-principal);
+}
+
+/* Inputs y textarea */
+.entrada-formulario {
+  width: 100%;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: 1.2rem;
+  background-color: rgba(11, 15, 25, 0.75);
+  color: var(--color-texto-principal);
+  transition: var(--transicion-base);
+}
+
+/* Placeholder */
+.entrada-formulario::placeholder {
+  color: var(--color-texto-apagado);
+}
+
+/* Estado al enfocar */
+.entrada-formulario:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+/* Área de texto */
+.area-texto {
+  min-height: 18rem;
+  resize: vertical;
+}
+/* =========================================================
+   MEJORAS DEL FORMULARIO DE CONTACTO
+   ========================================================= */
+
+/* Campo oculto anti-spam */
+.campo-oculto {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mensaje visual del formulario */
+.mensaje-formulario {
+  min-height: 2.4rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Mensaje de éxito */
+.mensaje-formulario.exito {
+  color: #4ade80;
+}
+
+/* Mensaje de error */
+.mensaje-formulario.error {
+  color: #f87171;
+}
+
+/* Mensaje informativo */
+.mensaje-formulario.info {
+  color: #cbd5e1;
+}
+
+/* Botón de envío con estado dinámico */
+.boton-enviar {
+  position: relative;
+}
+
+/* Texto de cargando oculto por defecto */
+.texto-cargando {
+  display: none;
+}
+
+/* Estado visual mientras el formulario se está enviando */
+.boton-enviar.enviando {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+/* Cuando está enviando, ocultamos el texto normal */
+.boton-enviar.enviando .texto-boton {
+  display: none;
+}
+
+/* Cuando está enviando, mostramos el texto de carga */
+.boton-enviar.enviando .texto-cargando {
+  display: inline;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.pie-principal {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: #080c14;
+}
+
+.contenedor-pie {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+  gap: 3rem;
+  padding: 6rem 0 4rem;
+}
+
+.bloque-pie {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.titulo-pie {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-texto-principal);
+}
+
+.texto-pie,
+.elemento-lista-pie,
+.enlace-pie {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: var(--color-texto-secundario);
+}
+
+.enlace-pie:hover {
+  color: var(--color-texto-principal);
+}
+
+/* Franja inferior */
+.franja-inferior {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 2rem 0;
+}
+
+.texto-franja-inferior {
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--color-texto-apagado);
+}
+
+/* =========================================================
+   EFECTOS DE FOCO PARA ACCESIBILIDAD
+   ========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+  .contenedor-hero,
+  .contenedor-sobre-mi,
+  .contenedor-contacto,
+  .contenedor-pie {
+    grid-template-columns: 1fr;
+  }
+
+  .rejilla-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rejilla-pasos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contenido-hero {
+    max-width: 100%;
+  }
+
+  .contenedor-imagen-hero {
+    justify-content: flex-start;
+  }
+
+  .imagen-hero {
+    width: min(100%, 38rem);
+  }
+
+  .contenedor-encabezado {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1.4rem 0;
+  }
+
+  .encabezado-principal {
+    position: static;
+  }
+
+  .navegacion-principal {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .lista-navegacion {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MÓVIL
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .seccion-general {
+    padding: 7rem 0;
+  }
+
+  .hero-principal {
+    padding: 7rem 0 6rem;
+  }
+
+  .titulo-principal {
+    font-size: 4rem;
+  }
+
+  .titulo-seccion {
+    font-size: 3.2rem;
+  }
+
+  .descripcion-principal,
+  .descripcion-seccion,
+  .texto-sobre-mi {
+    font-size: 1.7rem;
+  }
+
+  .rejilla-tarjetas,
+  .rejilla-pasos {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-servicio,
+  .tarjeta-solucion,
+  .tarjeta-paso,
+  .tarjeta-sobre-mi,
+  .informacion-contacto,
+  .formulario-contacto {
+    padding: 2.4rem;
+  }
+
+  .grupo-botones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grupo-botones .boton {
+    width: 100%;
+  }
+
+  .boton-encabezado {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MÓVIL PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 480px) {
+  html {
+    font-size: 56.25%;
+  }
+
+  .contenedor {
+    width: min(92%, var(--ancho-contenedor));
+  }
+
+  .titulo-principal {
+    font-size: 3.6rem;
+  }
+
+  .titulo-seccion {
+    font-size: 2.8rem;
+  }
+
+  .nombre-marca {
+    font-size: 1.8rem;
+  }
+
+  .lista-destacados {
+    gap: 0.8rem;
+  }
+
+  .elemento-destacado {
+    width: 100%;
+    justify-content: center;
+  }
+}
